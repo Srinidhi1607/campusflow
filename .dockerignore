@@ -1,0 +1,9 @@
+.git
+.local
+campusflow/**
+**/node_modules
+**/target
+**/dist
+**/.env
+.env
+*.log

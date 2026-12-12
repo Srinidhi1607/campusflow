@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/campusflow}
+    username: ${DATABASE_USERNAME:campusflow}
+    password: ${DATABASE_PASSWORD:campusflow}
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 0
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+      connect-timeout: 1s
+      timeout: 1s
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+  health:
+    redis:
+      enabled: false
+app:
+  jwt-secret: ${JWT_SECRET}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  cache-enabled: ${CACHE_ENABLED:true}
+  bootstrap-email: ${BOOTSTRAP_EMAIL:}
+  bootstrap-password: ${BOOTSTRAP_PASSWORD:}
+  demo: ${DEMO_ENABLED:false}
